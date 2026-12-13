@@ -6,9 +6,9 @@ Updated automatically. Last update: **2026-12-13**.
 
 | File | What it holds |
 |---|---|
-| `ips.txt` | 13 addresses seen sending the exploit (one per line) |
+| `ips.txt` | 14 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
-| `hashes.txt`, `hashes.csv` | 4 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
+| `hashes.txt`, `hashes.csv` | 5 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
 | `user_agents.txt` | exploit tool user agents |
 | `markers.txt` | request and response strings the exploit uses, and the WinSxS builds it sweeps |
