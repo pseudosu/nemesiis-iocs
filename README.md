@@ -8,8 +8,9 @@ Updated automatically. Last update: **2026-12-13**.
 |---|---|
 | `ips.txt` | 41 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
-| `hashes.txt`, `hashes.csv` | 5 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
+| `hashes.txt`, `hashes.csv` | 7 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
+| `network.txt`, `network.csv` | addresses found inside the delivered files (URLs, mining pools) or seen in a sandbox run (domains, IPs). Each row names the file it came from and whether it is a string in the file or a sandbox observation |
 | `user_agents.txt` | exploit tool user agents |
 | `markers.txt` | request and response strings the exploit uses, and the WinSxS builds it sweeps |
 | `iocs.json` | everything above in one file |
@@ -19,6 +20,8 @@ Updated automatically. Last update: **2026-12-13**.
 - Many source addresses are **other people's compromised servers**, not the attacker's own. Expect them to change
   hands. Use them for detection and short-lived blocks, not as permanent evidence against an owner.
 - A row with kind `assessment` is a tool that declared an authorised assessment in its User-Agent.
+- Rows in `network.csv` marked "strings in the file" were found inside a program and can include addresses that
+  are only compiled in; "sandbox run" rows are what a run actually contacted. Check before blocking.
 - Download URLs point at attacker infrastructure or abused cloud storage. Do not open them on a machine you care about.
 - Hashes are of malware. Handle files in an isolated environment.
 

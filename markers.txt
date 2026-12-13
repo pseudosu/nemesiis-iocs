@@ -4,6 +4,12 @@
 CreateObject("WScript.Shell").Exec(...) / .Run(...)
 # request headers
 X-C: <cmd.exe command line>   command carried in a header and run with WScript.Shell.Run
+X-NT: <nonce>   echoed back by r.Write("NEMESIIS-RCE:" & Request.Headers("X-NT") & ":" & MachineName)
+Process.Start(New ProcessStartInfo("cmd", Request.Headers("X-C") | Request("c")))   command from a header or the query string
+X-C: /c (<cmd>) > %TEMP%\kh_o<hex> 2> %TEMP%\kh_e<hex> & echo KH-END>>%TEMP%\kh_o<hex>   output to temp files, ended by KH-END (also NEMESIIS-END with files o and e)
+r.WriteFile(Path.GetTempPath & "kh_o<hex>")   second request reads the output back
+File.ReadAllText(Request.Headers("X-C")) with X-C = C:\ProgramData\.k-<target>_<port>\boot.ok   implant marker check
+C:\ProgramData\WinMs\h.ps1 and "function PollCmd"   PowerShell backdoor seeded through a /<random>.aspx?k=...&a=dl&p=... download helper
 # response markers an attacker looks for
 X-Marker: nemesiis-<hex>
 X-NemesIIS: <value>
