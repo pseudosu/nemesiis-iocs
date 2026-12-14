@@ -2,13 +2,13 @@
 
 Indicators for **NemesIIS (CVE-2026-142748)**, the IIS / ASP.NET remote code execution flaw, collected from a
 low-interaction honeypot that imitates an unpatched IIS server. Nothing sent to the honeypot is ever executed.
-Updated automatically. Last update: **2026-12-13**.
+Updated automatically. Last update: **2026-12-14**.
 
 | File | What it holds |
 |---|---|
-| `ips.txt` | 41 addresses seen sending the exploit (one per line) |
+| `ips.txt` | 42 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
-| `hashes.txt`, `hashes.csv` | 7 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
+| `hashes.txt`, `hashes.csv` | 11 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
 | `network.txt`, `network.csv` | addresses found inside the delivered files (URLs, mining pools) or seen in a sandbox run (domains, IPs). Each row names the file it came from and whether it is a string in the file or a sandbox observation |
 | `user_agents.txt` | exploit tool user agents |
@@ -21,7 +21,9 @@ Updated automatically. Last update: **2026-12-13**.
   hands. Use them for detection and short-lived blocks, not as permanent evidence against an owner.
 - A row with kind `assessment` is a tool that declared an authorised assessment in its User-Agent.
 - Rows in `network.csv` marked "strings in the file" were found inside a program and can include addresses that
-  are only compiled in; "sandbox run" rows are what a run actually contacted. Check before blocking.
+  are only compiled in; "sandbox run" rows are what a run actually contacted (kept only for runs scored 7+ or with an
+  identified family); "extracted configuration" rows are C2 or pool addresses tria.ge read out of the malware's own
+  config, the most reliable kind. Check before blocking.
 - Download URLs point at attacker infrastructure or abused cloud storage. Do not open them on a machine you care about.
 - Hashes are of malware. Handle files in an isolated environment.
 
