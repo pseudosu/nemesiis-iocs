@@ -39,5 +39,6 @@ Working directory on a node: `/tmp/.knode`; marker files `/tmp/.hd_once` and `/t
 
 - `34.61.29.137`
 - `43.173.30.97`
+- `76.13.155.56`
 
 These are likely compromised hosts acting as scan nodes, not the operator.
