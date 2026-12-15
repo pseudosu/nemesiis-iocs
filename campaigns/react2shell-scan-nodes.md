@@ -27,6 +27,9 @@ Endpoints: `/payload/<file>?k=<token>` (downloads), `/intake/node`, `/intake/hit
 |---|---|
 | `(landing page)` | `40fc946a25117eb550f0e9ae9556015a4b1972969285c5bf6d5ac6a103219c1b` |
 | `claim_scan.py` | `a7cec5c2ddefb4412bd32bfa6f59ca0c461d64e7da5dcbe4a210ed2a8ae311b4` |
+| `db_probe.js` | `f4491df57800d3a94269aafe7414c853e5eea1aa542d6884212a2993246924ff` |
+| `db_stage.sh` | `24772fd4b5c4136d859171e01a2cae7d289c557a3e40073af5f7ab7126ac3937` |
+| `fanzeal_dig.py` | `69a81f8a72791e78635ba59259dda64328bb5b610233538f297062c91f052901` |
 | `fast_recon.js` | `84a4a73fb36c2753451ea4c90afb17f62205733076418e495a1c03f0a5ee909c` |
 | `helena_dig.py` | `a05b355ece5390d45d4711bedd520aa500862369acc77018cd0a8a334cbe71dd` |
 | `node_boot.sh` | `a64b335b1a30f64c65bf9bce46f7bbf4977f944083c3271c472451de6b624ff1` |
