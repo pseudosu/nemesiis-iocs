@@ -8,13 +8,12 @@ Updated automatically. Last update: **2026-12-15**.
 |---|---|
 | `ips.txt` | 99 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
-| `hashes.txt`, `hashes.csv` | 52 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
+| `hashes.txt`, `hashes.csv` | 64 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
 | `network.txt`, `network.csv` | addresses found inside the delivered files (URLs, mining pools) or seen in a sandbox run (domains, IPs). Each row names the file it came from and whether it is a string in the file or a sandbox observation |
 | `commands.txt`, `commands.csv` | command lines attackers ran through the exploit after it worked (what the honeypot saw; nothing was executed): category, how often, from how many addresses, and whether our reply was fixed (canned) or written by a model (llm). Random temp file ids, query strings and our own address are removed |
 | `secrets_targeted.txt`, `secrets_targeted.csv` | files and folders attackers' commands look for to steal secrets (cloud keys, web.config, .env files, git and package tokens, unattended-install files, shell history), grouped by kind with how often they were asked for. Useful as a list of paths to watch for reads, or to place decoys on |
 | `secrets_probed.csv` | web paths requested because they usually hold secrets (`.env`, `*.ini`, `*.config`, cloud credential files for AWS/Azure/Google, keys, tokens). Rebuilt from the logs on every update, so a new path appears as soon as it is seen |
-| `campaigns/` | write-ups of other operations seen against the honeypot (for now: the React2Shell scan-node kit, with its C2 host, operator token, file hashes and the addresses that sent the exploit) |
 | `user_agents.txt` | exploit tool user agents |
 | `markers.txt` | request and response strings the exploit uses, and the WinSxS builds it sweeps |
 | `iocs.json` | everything above in one file |
