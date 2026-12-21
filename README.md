@@ -6,7 +6,7 @@ Updated automatically. Last update: **2026-12-21**.
 
 | File | What it holds |
 |---|---|
-| `ips.txt` | 321 addresses seen sending the exploit (one per line) |
+| `ips.txt` | 325 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
 | `hashes.txt`, `hashes.csv` | 115 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
