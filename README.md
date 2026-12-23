@@ -2,7 +2,7 @@
 
 Indicators for **NemesIIS (CVE-2026-142748)**, the IIS / ASP.NET remote code execution flaw, collected from a
 low-interaction honeypot that imitates an unpatched IIS server. Nothing sent to the honeypot is ever executed.
-Updated automatically. Last update: **2026-12-22**.
+Updated automatically. Last update: **2026-12-23**.
 
 | File | What it holds |
 |---|---|
