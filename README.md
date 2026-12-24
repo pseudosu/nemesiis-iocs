@@ -8,7 +8,7 @@ Updated automatically. Last update: **2026-12-24**.
 |---|---|
 | `ips.txt` | 430 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
-| `hashes.txt`, `hashes.csv` | 137 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
+| `hashes.txt`, `hashes.csv` | 138 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
 | `network.txt`, `network.csv` | addresses found inside the delivered files (URLs, mining pools) or seen in a sandbox run (domains, IPs). Each row names the file it came from and whether it is a string in the file or a sandbox observation |
 | `commands.txt`, `commands.csv` | command lines attackers ran through the exploit after it worked (what the honeypot saw; nothing was executed): category, how often, from how many addresses, and whether our reply was fixed (canned) or written by a model (llm). Random temp file ids, query strings and our own address are removed |
