@@ -6,9 +6,9 @@ Updated automatically. Last update: **2026-12-29**.
 
 | File | What it holds |
 |---|---|
-| `ips.txt` | 668 addresses seen sending the exploit (one per line) |
+| `ips.txt` | 676 addresses seen sending the exploit (one per line) |
 | `ips.csv` | the same, with first/last seen, request counts, user agents and source; also 0 addresses reported publicly by others (the source is named) |
-| `hashes.txt`, `hashes.csv` | 1020 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
+| `hashes.txt`, `hashes.csv` | 969 files the exploit delivered: SHA-256, file name, type, download URL, VirusTotal and sandbox links |
 | `urls.txt` | download URLs used by the droppers (query strings removed) |
 | `network.txt`, `network.csv` | addresses found inside the delivered files (URLs, mining pools) or seen in a sandbox run (domains, IPs). Each row names the file it came from and whether it is a string in the file or a sandbox observation |
 | `commands.txt`, `commands.csv` | command lines attackers ran through the exploit after it worked (what the honeypot saw; nothing was executed): category, how often, from how many addresses, and whether our reply was fixed (canned) or written by a model (llm). Random temp file ids, query strings and our own address are removed |
@@ -29,6 +29,9 @@ Updated automatically. Last update: **2026-12-29**.
   identified family); "extracted configuration" rows are C2 or pool addresses tria.ge read out of the malware's own
   config, the most reliable kind. Check before blocking.
 - Download URLs point at attacker infrastructure or abused cloud storage. Do not open them on a machine you care about.
-- Hashes are of malware. Handle files in an isolated environment.
+- Every file that a request held itself is listed (plain text is not). A file that was only downloaded, or that was packed in
+  another one, and every download link needs proof first: VirusTotal, a sandbox or our own analysis calls the file
+  malicious. This does not hold for the command lines and the strings in listed files: they can name a harmless address.
+  Handle files in an isolated environment.
 
 Observed by an unpatched-IIS honeypot. Provided as is. Released under CC0 1.0: use freely.
